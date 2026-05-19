@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise 🎂</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    background-color:#FFD6E8;
+    font-family:'Comic Sans MS','Segoe UI',cursive,sans-serif;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+
+    height:100vh;
+    overflow:hidden;
+    text-align:center;
+}
+
+#sparkle{
+    font-size:36px;
+    margin-bottom:20px;
+}
+
+#message{
+    color:#AD1457;
+    font-size:22px;
+    margin:30px;
+    max-width:90%;
+    line-height:1.6;
+}
+
+#startBtn{
+    background-color:#F06292;
+    color:white;
+    border:none;
+    padding:14px 30px;
+    font-size:18px;
+    border-radius:12px;
+    cursor:pointer;
+}
+
+#startBtn:hover{
+    background-color:#EC407A;
+}
+
+.line{
+    opacity:0;
+    animation:fade .8s forwards;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="sparkle">✨</div>
+<div id="message"></div>
+
+<button id="startBtn">
+Click Here 🎁
+</button>
+
+<script>
+
+const messages = [
+"Happiest Birthday, Injila! ✨",
+"I hope you keep smiling —",
+"Keep enjoying and achieve all your goals in life.",
+"",
+"I also hope this year gives you a lot of happiness, good memories, and reasons to smile a little extra :)",
+"",
+"Since it's your special day, enjoy it to the fullest ✨"
+];
+
+const msgDiv=document.getElementById("message");
+const btn=document.getElementById("startBtn");
+
+btn.onclick=()=>{
+
+btn.style.display="none";
+
+let i=0;
+
+const interval=setInterval(()=>{
+
+if(i<messages.length){
+
+const p=document.createElement("p");
+
+p.className="line";
+p.textContent=messages[i];
+
+msgDiv.appendChild(p);
+
+i++;
+
+}
+else{
+
+clearInterval(interval);
+
+setTimeout(()=>{
+
+alert("Happy Birthday once again 🌸");
+
+},500);
+
+}
+
+},2200);
+
+};
+
+</script>
+
+</body>
+</html>
